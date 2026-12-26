@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-cinema-black: #000000;
+    --color-room-shadow: #070606;
+    --color-ivory: #EAE4D9;
+    --color-ash: #968E83;
+    --color-seal: #8A2424;
+
+    --font-display: 'IM Fell English', Georgia, serif;
+    --font-narrative: 'Spectral', Georgia, serif;
+    --font-ui: 'Source Sans 3', system-ui, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #EAE4D9;
+    overflow: hidden;
+    font-family: var(--font-narrative);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-narrative {
+  font-family: var(--font-narrative);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Ink underline hover animation (left to right) */
+.ink-link {
+  position: relative;
+  display: inline-block;
+  transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+}
+
+.ink-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #EAE4D9;
+  opacity: 0.72;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-link:hover::after,
+.ink-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.ink-link-seal::after {
+  background-color: #8A2424;
+  opacity: 0.9;
+}
+
+/* Ultra-thin custom range slider for full-screen settings */
+input[type='range'].cinema-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 24px;
+  width: 100%;
+}
+
+input[type='range'].cinema-slider:focus {
+  outline: none;
+}
+
+input[type='range'].cinema-slider::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(234, 228, 217, 0.22);
+}
+
+input[type='range'].cinema-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #EAE4D9;
+  margin-top: -4px;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+input[type='range'].cinema-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+input[type='range'].cinema-slider::-moz-range-track {
+  height: 1px;
+  background: rgba(234, 228, 217, 0.22);
+}
+
+input[type='range'].cinema-slider::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 9999px;
+  background: #EAE4D9;
+}
+
+/* Subtle breathing / epigraph choreography */
+@keyframes fadeInSlow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.animate-fade-slow {
+  animation: fadeInSlow 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-clue-pulse {
+  animation: subtlePulse 3.6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly where scrolling is allowed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
